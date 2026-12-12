@@ -1,38 +1,10 @@
-/* Casa Catinca — all styling lives here. Pages carry no inline styles. */
+/* Casa Catinca — the layout. The look values are in site.css. Pages carry no inline styles. */
 
 @font-face { font-family: "Lora"; src: url("../fonts/lora.woff2") format("woff2"); font-weight: 400 700; font-style: normal; font-display: swap; }
 @font-face { font-family: "Lora"; src: url("../fonts/lora-italic.woff2") format("woff2"); font-weight: 400 700; font-style: italic; font-display: swap; }
 @font-face { font-family: "Source Sans 3"; src: url("../fonts/source-sans-3.woff2") format("woff2"); font-weight: 200 900; font-style: normal; font-display: swap; }
 
-:root {
-  --bg: #F8F5ED;        /* warm ivory, page background */
-  --bg-alt: #F1EBDD;    /* alternate band */
-  --action: #613583;    /* purple, buttons, links, focus ring (studio, visual-identity Q23) */
-  --ink: #262820;       /* text */
-  --accent: #55604B;    /* olive, small headings */
-  --gold: #BBA35B;      /* logo gold, decoration only */
-  --brown: #45342D;     /* logo brown, decoration only */
-  --line: #DDD5C2;
-  --white: #FFFFFF;     /* text on buttons */
-  --action-hover: #412458;
-  --action-tint: rgba(97, 53, 131, .08);
-  --bg-glass: rgba(248, 245, 237, .96);   /* header */
-  --bg-glass-bar: rgba(248, 245, 237, .97); /* booking bar */
-  --muted: #4A4D42;     /* small text, captions */
-  --mark-line: #A4551E; /* "de confirmat" mark */
-  --mark-bg: #FCE9C8;
-  --mark-text: #6B3A00;
-  --todo-text: #8A4210;
-  --serif: "Lora", Georgia, "Times New Roman", serif;
-  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-  --wrap: 1100px;
-  --btn-shape: 23px 9px 30px 14px / 14px 29px 9px 23px; /* uneven, like the logo (visual-identity A7) */
-  --zoom: 1.08;         /* gallery photo under the mouse (website-pages A26) */
-  --zoom-speed: .4s;
-  --fact-size: .8rem;   /* short facts under the opening (visual-identity A8, Q24) */
-  --fact-shape: 999px;
-  --gap: clamp(1rem, 3vw, 2rem);
-}
+/* Colours, fonts, shapes and motion: site.css, made from brand/brand.json. */
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; -webkit-text-size-adjust: 100%; }
@@ -139,8 +111,8 @@ figcaption { font-size: 1rem; color: var(--muted); padding-top: .45rem; }
 .day strong { display: block; font-family: var(--serif); font-weight: 600; }
 
 /* Stay: season and rates, easy to scan */
-.stay { margin: 1.5rem 0 1rem; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.stay div { display: grid; gap: .1rem 1.5rem; padding: .7rem 0; border-bottom: 1px solid var(--line); }
+.stay { margin: 1.5rem 0 2.5rem; display: grid; gap: 0; border-top: 1px solid var(--line); }
+.stay div { display: grid; gap: .1rem 1.5rem; padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .stay dt { font-weight: 600; color: var(--accent); }
 .stay dd { margin: 0; }
 
@@ -230,4 +202,14 @@ body { padding-bottom: 4.5rem; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .gallery img, .rotate img { transition: none; } .gallery figure:hover img, .rotate:hover img { transform: none; } }
 
+/* Header gets smaller while scrolling down (the script adds .shrunk) */
+.top-in, .brand img { transition: padding var(--header-speed) ease, width var(--header-speed) ease, height var(--header-speed) ease; }
+.top.shrunk .top-in { padding: .15rem 0; }
+.top.shrunk .brand img { width: 60px; height: 40px; }
+@media (max-width: 249.98px) { .top.shrunk .brand img { width: 48px; height: 32px; } }
+
 @media print { .top, .bookbar { display: none; } body { padding: 0; } }
+
+/* Footer profile links with their icons */
+.social { display: inline-flex; align-items: center; gap: .4rem; }
+.social .ico { flex: none; fill: currentColor; }
