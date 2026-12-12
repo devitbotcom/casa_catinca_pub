@@ -1,0 +1,31 @@
+/* Made by scripts/build.py from brand/brand.json. Never edit by hand. check:f6c9cc6ceae6ac38 */
+:root {
+  --bg: #F8F5ED;
+  --bg-alt: #F1EBDD;
+  --action: #613583;
+  --ink: #262820;
+  --accent: #55604B;
+  --gold: #BBA35B;
+  --brown: #45342D;
+  --line: #DDD5C2;
+  --white: #FFFFFF;
+  --action-hover: #412458;
+  --action-tint: rgba(97, 53, 131, .08);
+  --bg-glass: rgba(248, 245, 237, .96);
+  --bg-glass-bar: rgba(248, 245, 237, .97);
+  --muted: #4A4D42;
+  --mark-line: #A4551E;
+  --mark-bg: #FCE9C8;
+  --mark-text: #6B3A00;
+  --todo-text: #8A4210;
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --wrap: 1100px;
+  --btn-shape: 23px 9px 30px 14px / 14px 29px 9px 23px;
+  --zoom: 1.07;
+  --zoom-speed: .4s;
+  --header-speed: .25s;
+  --fact-size: .8rem;
+  --fact-shape: 999px;
+  --gap: clamp(1rem, 3vw, 2rem);
+}
